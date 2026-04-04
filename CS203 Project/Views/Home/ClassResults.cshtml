@@ -1,0 +1,254 @@
+﻿<link href="~/css/class.css" rel="stylesheet" />
+@{
+    ViewData["Title"] = "Classes";
+
+    var Results = ViewData["Classes"] as List<Class>;
+    string term = ViewData["term"] as string;
+    string cCode = ViewData["cCode"] as string;
+    string cName = ViewData["cName"] as string;
+    string professor = ViewData["professor"] as string;
+    string day = ViewData["day"] as string;
+    string time = ViewData["time"] as string;
+    string adv = ViewData["adv"] as string;
+
+    var sClassInfo = ViewData["sClassInfo"] as List<int>;
+    
+}
+<div class="container">
+
+<div class="heading">
+
+<h1>@ViewData["Title"]</h1>
+
+<p>Search for classes here.</p>
+
+</div>
+
+
+<div class="search-bar">
+
+    <form action="ClassResults" method="post" id="searchForm">
+        @*if for term input*@
+        @if (term == "22-23 Fall")
+        {
+            <label for="term">Term:</label>
+            <select name="term" id="term">
+                <option value="22-23 Fall" selected>22-23 Fall</option>
+                <option value="22-23 Spring">22-23 Spring</option>
+                <option value="23-24 Fall">23-24 Fall</option>
+                <option value="23-24 Spring">23-24 Fall</option>
+            </select>
+        }
+        else if (term == "22-23 Spring")
+        {
+            <label for="term">Term:</label>
+            <select name="term" id="term">
+                <option value="22-23 Fall">22-23 Fall</option>
+                <option value="22-23 Spring" selected>22-23 Spring</option>
+                <option value="23-24 Fall">23-24 Fall</option>
+                <option value="23-24 Spring">23-24 Fall</option>
+            </select>
+        }
+        else if (term == "23-24 Fall")
+        {
+            <label for="term">Term:</label>
+            <select name="term" id="term">
+                <option value="22-23 Fall">22-23 Fall</option>
+                <option value="22-23 Spring">22-23 Spring</option>
+                <option value="23-24 Fall" selected>23-24 Fall</option>
+                <option value="23-24 Spring">23-24 Fall</option>
+            </select>
+        }
+        else if (term == "23-24 Spring")
+        {
+            <label for="term">Term:</label>
+            <select name="term" id="term">
+                <option value="22-23 Fall">22-23 Fall</option>
+                <option value="22-23 Spring">22-23 Spring</option>
+                <option value="23-24 Fall">23-24 Fall</option>
+                <option value="23-24 Spring" selected>23-24 Fall</option>
+            </select>
+        }else
+        {
+            <label for="term">Term:</label>
+            <select name="term" id="term">
+                <option value="22-23 Fall" selected>22-23 Fall</option>
+                <option value="22-23 Spring">22-23 Spring</option>
+                <option value="23-24 Fall">23-24 Fall</option>
+                <option value="23-24 Spring">23-24 Spring</option>
+            </select>
+        }
+
+        @*if for code input*@
+        <input type="text" id="cCode" name="cCode" placeholder="Class Code:" value="@cCode" />
+
+        @*if for name input*@
+        <input type='text' id='cName' name="cName" placeholder="Class Name:" value="@cName"/>
+
+        @*if for day input*@
+        <input type='text' id='day' name="day" placeholder="Day:" value="@day" />
+
+
+        <button type="submit">Search</button> @*submit form button*@
+
+
+        <div id="activated" class="activated">
+
+            @*time input*@
+            <label for="time">Time:</label>
+            <select name="time" id="time">
+                <option value="Any" selected>Any</option>
+                <option value="8:00 - 9:15">8:00 - 9:15</option>
+                <option value="9:30 - 10:45">9:30 - 10:45</option>
+                <option value="11:00 - 12:15">11:00 - 12:15</option>
+                <option value="12:30 - 1:45">12:30 - 1:45</option>
+                <option value="2:00 - 3:15">2:00 - 3:15</option>
+                <option value="3:30 - 4:45">3:30 - 4:45</option>
+                <option value="5:00 - 6:15">5:00 - 6:15</option>
+            </select>
+
+            @*if for professor input*@
+            <input type='text' id='professor' name="professor" placeholder="Professor:" value="@professor"/>
+            
+        </div>
+
+        <br class="no-gap" id="gap"/>
+        <label for="adv">Advanced Search:</label>
+        @if (adv == "true")
+        {
+            <input type="checkbox" id="adv" name="adv" onclick="ShowHideDiv(this)" value="true" checked/>
+        }else
+        {
+            <input type="checkbox" id="adv" name="adv" onclick="ShowHideDiv(this)" value="true" />
+        }
+    </form>
+
+</div>
+
+
+    @if (Results != null)
+    {
+        int i = -1; // -1 so that the fist button has id of 0
+        @foreach (var item in Results)
+        {
+
+        <div class="container-block">
+            <div class="class-block">
+
+                <div class="f-row"><p>@item.code - @item.title - @item.term</p></div>
+                <div class ="f-row"><p>@item.professor</p></div>
+                <p>@item.days: @item.time</p>
+                
+
+                @*if(class is found in saved_classes database under user id, then make save -> saved with new css class called save-div-saved with color green)*@
+                @*send pop-up box/notification of some kind when saving class or have "save" be changed to "saved" when class is saved*@
+                <div class="save-div">
+                    <form action="SaveClass" method="post" id="saveForm" onsubmit="saveSubmit()">
+                        <input type="text" id="id" name="id" value="" style="display: none;"/>
+                        <input type="text" id="termS" name="termS" value="" style="display: none;"/>
+                        <input type="text" id="cCodeS" name="cCodeS" value="" style="display: none;" />
+                        <input type="text" id="cNameS" name="cNameS" value="" style="display: none;" />
+                        <input type="text" id="professorS" name="professorS" value="" style="display: none;" />
+                        <input type="text" id="dayS" name="dayS" value="" style="display: none;" />
+                        <input type="text" id="timeS" name="timeS" value="" style="display: none;" />
+                        <input type="checkbox" id="advS" name="advS" value="true" style="display: none;" />
+
+                        @if(sClassInfo.Count != 0)
+                        {
+                            @if (sClassInfo.Contains(item.id)) 
+                            {
+                            <input type="button" value="Saved" class="saved-button" onclick="saveRemove(@item.id)" /> //make copy of remove class but for redirecting to class results page, edit copy of save class with remove class stuff to make work
+                            }
+                            else
+                            {
+                            <input type="button" value="Save" class="save-button" onclick="saveSubmit(@item.id)" />
+                            }
+                        }
+                        else
+                        {
+                            <input type="button" value="Save" class="save-button" onclick="saveSubmit(@item.id)" />
+                        }
+
+                        @*<input type="button" value="Save" class="save-button" onclick="saveSubmit(@item.id)" />*@
+                    </form>
+                        <form action="RemoveSavedClass" method="post" id="removeForm" onsubmit="">
+                            <input type="text" id="idR" name="idR" value="" style="display: none;" />
+                            <input type="text" id="termR" name="termR" value="" style="display: none;" />
+                            <input type="text" id="cCodeR" name="cCodeR" value="" style="display: none;" />
+                            <input type="text" id="cNameR" name="cNameR" value="" style="display: none;" />
+                            <input type="text" id="professorR" name="professorR" value="" style="display: none;" />
+                            <input type="text" id="dayR" name="dayS" value="" style="display: none;" />
+                            <input type="text" id="timeR" name="timeR" value="" style="display: none;" />
+                            <input type="checkbox" id="advR" name="advR" value="true" style="display: none;" />
+                        </form>
+                </div>
+
+            </div>
+        </div>
+
+        i++;
+        }
+    }
+    else
+    {
+        <p class="center">No Results</p>
+    }
+
+
+</div> @*container*@
+<script type="text/javascript">
+    function ShowHideDiv(adv) {
+        var dvPassport = document.getElementById("activated");
+        dvPassport.style.display = adv.checked ? "block" : "none";
+        var gap = document.getElementById("gap");
+        gap.style.display = adv.checked ? "none" : "block";
+    }
+    if (document.getElementById("adv").checked) {
+
+        var dvPassport = document.getElementById("activated");
+        dvPassport.style.display = adv.checked ? "block" : "none";
+        var gap = document.getElementById("gap");
+        gap.style.display = adv.checked ? "none" : "block";
+    }
+    function saveSubmit(idNum){
+        document.getElementById("id").value = idNum;
+        document.getElementById("termS").value = document.getElementById("term").value;
+        document.getElementById("cCodeS").value = document.getElementById("cCode").value;
+        document.getElementById("cNameS").value = document.getElementById("cName").value;
+        document.getElementById("professorS").value = document.getElementById("professor").value;
+        document.getElementById("dayS").value = document.getElementById("day").value;
+        document.getElementById("timeS").value = document.getElementById("time").value;
+        if (document.getElementById("adv").checked) {
+
+            document.getElementById("advS").checked = true;
+        }
+        document.getElementById("saveForm").submit();
+    }
+    function saveRemove(idNum){
+        document.getElementById("idR").value = idNum;
+        document.getElementById("termR").value = document.getElementById("term").value;
+        document.getElementById("cCodeR").value = document.getElementById("cCode").value;
+        document.getElementById("cNameR").value = document.getElementById("cName").value;
+        document.getElementById("professorR").value = document.getElementById("professor").value;
+        document.getElementById("dayR").value = document.getElementById("day").value;
+        document.getElementById("timeR").value = document.getElementById("time").value;
+        if (document.getElementById("adv").checked) {
+
+            document.getElementById("advR").checked = true;
+        }
+        document.getElementById("removeForm").submit();
+    }
+</script>
+
+@*This is a function made to highlight the menu box of the current page based on ID*@
+
+<script>
+    window.onload = function () {
+        highlight();
+    }
+
+    function highlight() {
+        document.getElementById("Classes").style.borderBottom = '3px solid #FDB913';
+
+    }
+</script>

@@ -1,0 +1,111 @@
+﻿<link href="~/css/class.css" rel="stylesheet" />
+@{
+    ViewData["Title"] = "Classes";
+    //Main("sdfsd", "sdfsd", "sdf");
+    //var Results = ViewData["Classes"] as List<Class>;
+}
+<div class="container">
+<div class="heading">
+
+        <div class="heading">
+
+            <h1>@ViewData["Title"]</h1>
+
+            <p>Search for classes here.</p>
+
+        </div>
+
+@*action="SubmitSearch"*@
+
+<div class="search-bar">
+
+    <form action="ClassResults" method="post">
+
+        <label for="term">Term:</label>
+        <select name="term" id="term">
+            <option value="22-23 Fall" selected>22-23 Fall</option>
+            <option value="22-23 Spring">22-23 Spring</option>
+            <option value="23-24 Fall">23-24 Fall</option>
+            <option value="23-24 Spring">23-24 Spring</option>
+        </select>
+
+        <input type="text" id="cCode" name="cCode" placeholder="Class Code:" />
+
+        <input type='text' id='name' name="cName" placeholder="Class Name:" />
+
+        <input type='text' id='day' name="day" placeholder="Day:" />
+
+
+        <button type="submit">Search</button>
+
+        <div id="activated" class="activated">
+            @*<br />*@
+            <label for="time">Time:</label>
+            <select name="time" id="time">
+                <option value="Any" selected>Any</option>
+                <option value="8:00 - 9:15">8:00 - 9:15</option>
+                <option value="9:30 - 10:45">9:30 - 10:45</option>
+                <option value="11:00 - 12:15">11:00 - 12:15</option>
+                <option value="12:30 - 1:45">12:30 - 1:45</option>
+                <option value="2:00 - 3:15">2:00 - 3:15</option>
+                <option value="3:30 - 4:45">3:30 - 4:45</option>
+                <option value="5:00 - 6:15">5:00 - 6:15</option>
+            </select>
+
+            <input type='text' id='professor' name="professor" placeholder="Professor:" />
+        </div>
+
+        @*<button id="button" type="button" onclick="location.href='@Url.Action("ClassResults", "Home")'">Search</button>*@
+
+    </form>
+
+    <label for="adv">Advanced Search:</label>
+    <input type="checkbox" id="adv" namd="adv" onclick="ShowHideDiv(this)" />
+</div>
+
+
+            
+    @*@if (Results != null)
+    {
+        @foreach (var item in Results) 
+        {
+                
+
+                <div class="class-block">
+                    <p>@item.code - </p> <p>@item.title</p><br>
+                    <p>@item.professor</p><br>
+                    <p>@item.days: @item.time</p><br>
+                </div>
+                <br></br>
+
+        }
+    }else
+    {
+      <p>No Results</p>
+    }*@
+
+@*<script src="~/js/classes.js"></script>*@
+
+</div> @*container*@
+
+<script>
+    function ShowHideDiv(adv) {
+        var dvPassport = document.getElementById("activated");
+        dvPassport.style.display = adv.checked ? "block" : "none";
+        var gap = document.getElementById("gap");
+        gap.style.display = adv.checked ? "none" : "block";
+}
+</script>
+
+    @*This is a function made to highlight the menu box of the current page based on ID*@
+
+    <script>
+        window.onload = function () {
+            highlight();
+        }
+
+        function highlight() {
+            document.getElementById("Classes").style.borderBottom = '3px solid #FDB913';
+
+        }
+    </script>

@@ -1,0 +1,101 @@
+
+.heading{
+    text-align: center;
+}
+
+/*css for the search bar*/
+.search-bar {
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 10px;
+    border-bottom: 1px solid black;
+    margin-bottom: 10px;
+    padding-top: 10px;
+    border-top: 1px solid black;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.search-bar label {
+    text-align: center;
+}
+
+.search-bar input {
+    text-align: center;
+}
+
+.activated {
+    margin-top: 5px;
+    display: none;
+}
+
+/*css for class display blocks*/
+.container-block {
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    padding-top: 10px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.container-block button {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.class-block {
+    margin-left: auto;
+    margin-right: auto;
+    width: 40%;
+    background-color: #efefef;
+    /*border: 2px solid rgba(0,0,0,.55);*/
+    display: flex;
+    flex-direction: column;
+    flex-flow: row wrap;
+}
+
+.class-block p {
+    color: black;
+    margin-bottom: 1%;
+    margin-top: 1%;
+    margin-left: 10px;
+    text-align: left;
+    /*text-shadow: 1px 1px 1px #4d4b4b;*/
+}
+
+.save-button {
+    display: inline-block;
+    margin-left: auto;
+    margin-right: 5px;
+    /*background-color: lightgray;*/
+}
+
+.saved-button {
+    display: inline-block;
+    margin-left: auto;
+    margin-right: 2px;
+    /*color: darkgreen;*/
+    background-color: #76b569;
+    /*background-color: limegreen;*/
+}
+
+.save-div {
+    margin-left: auto;
+}
+
+.f-row{
+    width: 100%;
+}
+
+.center {
+    text-align: center;
+}
+
+.no-gap{
+    padding: 0px;
+    margin: 0px;
+    height: 0px;
+    display: block;
+}

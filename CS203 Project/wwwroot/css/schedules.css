@@ -1,0 +1,295 @@
+.heading {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.remove-button {
+    /*width: 17px;*/
+    /*height: 28px;*/
+    width: 4%;
+    height: 4%;
+}
+
+.remove-button-text {
+    /*color: red;
+    /*font-weight: bolder;*/
+    border-color: black;
+    display: inline-block;
+}
+
+input[type=input] {
+    /*font-size: 15px;*/
+    background-color: #c46760;
+    height: 15px;
+    width: 10px;
+    margin-left: 6px;
+}
+
+/*schedules side css*/
+.schedules-wrapper{
+    display: flex;
+    /*margin-bottom: 30%;*/
+}
+
+.addbtn{
+    border-width: 1px;
+}
+
+.schedules {
+    border-right: 1px solid black;
+    width: 70%;
+    text-align: center;
+    /*margin-bottom: 30%;*/
+}
+
+.schedule-display {
+    border-bottom: 1px solid black;
+    display: flex;
+    /*align-items: center; ------- */
+    /*height: 200px;*/
+}
+
+.schedule-display-div {
+    background-color: #efefef;
+    /*height: 182px;*/
+    width: 97%;
+    display: inline-block;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 7px;
+}
+
+/*classes side css*/
+.classes {
+    width: 35%;
+    text-align: center;
+}
+
+.container-block {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    padding-top: 10px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.class-block {
+    margin-left: auto;
+    margin-right: 5px;
+    width: 90%;
+    background-color: #efefef;
+    display: flex;
+    flex-direction: column;
+}
+
+.class-block p {
+    color: black;
+    margin-bottom: 1%;
+    margin-top: 1%;
+    margin-left: 10px;
+    text-align: left;
+    /*text-shadow: 1px 1px 1px #4d4b4b;*/
+}
+
+.display { 
+    display: inline-block;
+}
+
+.schedules-container {
+    max-width: 85%;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/*@media (min-width: 576px) {
+    .container-sm, .schedules-container {
+        max-width: 840px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container-md, .container-sm, .schedules-container {
+        max-width: 1020px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container-lg, .container-md, .container-sm, .schedules-container {
+        max-width: 1260px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container-xl, .container-lg, .container-md, .container-sm, .schedules-container {
+        max-width: 1440px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container-xxl, .container-xl, .container-lg, .container-md, .container-sm, .schedules-container {
+        max-width: 1620px;
+    }
+}*/
+
+
+/*table styles*/
+table, th, td {
+    border: 1px solid;
+}
+table {
+    border-collapse: collapse;
+}
+th {
+    /*width: calc(100%/6);*/ /*for some reason works when there is extra cell in td spaces*/
+    width: calc(100%/20000);
+}
+
+.view-tabs {
+    display: flex;
+}
+
+.addBlack {
+    color: black !important;
+}
+.addGreen {
+    color: green !important;
+}
+.addRed {
+    color: red !important;
+}
+
+.f-row {
+    display: flex;
+    border-top: 1px solid black;
+
+    margin-left: 10px;
+    margin-right: 10px;
+    
+}
+.fp0 {
+    margin-left: 0px !important;
+    border-right: 1px solid black;
+    width: 40%;
+    /*width: 75%;*/
+    text-align: center !important;
+    padding-right: 4px;
+    font-style: italic;
+    font-size: 90%;
+    padding-top: 3px;
+}
+.fp {
+    margin-left: 0px !important;
+    border-right: 1px solid black;
+    width: calc(60%/3);
+    /*width: calc(100%/3);*/
+    text-align: center !important;
+    font-weight: bold;
+    color: gray !important;
+    vertical-align: middle;
+}
+.fpButton {
+    border: none;
+    text-align: center !important;
+    font-weight: bold;
+    color: gray !important;
+    vertical-align: middle;
+}
+.fpButton2 {
+    border: none;
+    /*border-bottom: 2px solid red;*/
+    padding-bottom: 0px;
+    text-align: center !important;
+    font-weight: bold;
+    color: red !important;
+    vertical-align: middle;
+}
+.fpButton3 {
+    border: none;
+    border-bottom: 2px solid green;
+    padding-bottom: 0px;
+    text-align: center !important;
+    font-weight: bold;
+    color: green !important;
+    vertical-align: middle;
+}
+.nothanks {
+    width: 100%;
+    display: flex;
+}
+.va {
+    vertical-align: middle !important;
+    margin: 5px 5px 5px 5px;
+    font-size: 100%;
+}
+.va2 {
+    vertical-align: middle !important;
+    margin: 5px 5px 5px 5px;
+    font-size: 75%;
+}
+.v {
+    /*padding-right: 3px;*/
+    font-size: 120%;
+    /*margin-bottom: 3px;*/
+    margin-bottom: 0px;
+    margin-right: 3px;
+    margin-left: 3px;
+    padding: 0px;
+    /*vertical-align: middle;*/
+    /*height: 16px;*/
+}
+.v2 {
+    margin: 0px;
+    padding: 0px;
+    background-color: #f7f7f7;
+    border: none;
+    /*border: 1px solid black;*/
+    margin-top: 10px;
+    margin-bottom: 0px;
+    margin-right: 3px;
+    height: fit-content;
+
+    border-right: 1px solid rgba(199,199,199,0.49);
+    border-bottom: 1px solid rgba(199,199,199,0.49);
+
+    -webkit-box-shadow: -7px 0px 5px -3px rgba(199,199,199,0.49);
+    -moz-box-shadow: -7px 0px 5px -3px rgba(199,199,199,0.49);
+    box-shadow: -7px 0px 5px -3px rgba(199,199,199,0.49);
+}
+.colorPicker {
+    position: relative;
+    right: 10px;
+    top: 5px;
+    float: right;
+    width: 22px;
+    height: 20px;
+    /*border: none;*/
+    padding: 0px;
+}
+.underline{
+    width: 95%;
+    border-bottom: 4px solid transparent;
+    padding-bottom: 3px;
+    margin: 0px;
+    margin-left: 2.5%;
+    margin-bottom: 2px;
+}
+.underline p{
+    width: 95%;
+    border-bottom: 4px solid transparent;
+    padding-bottom: 3px;
+    margin: 0px;
+    margin-left: 2.5%;
+    margin-bottom: 2px;
+}
+.underline2{
+    width: 95%;
+    padding-bottom: 3px;
+    margin: 0px;
+    margin-left: 2.5%;
+    margin-bottom: 2px;
+}
+
+
+/*create a new nav tab that switches between adding classes where only one schedule table can be viewed to a page where all three can be viewed*/

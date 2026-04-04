@@ -1,0 +1,449 @@
+﻿
+<link href="~/css/schedules.css" rel="stylesheet" />
+@*<link href="~/css/schedules - Copy.css" rel="stylesheet" />*@
+
+@{
+    ViewData["Title"] = "Schedules";
+    var Results = ViewData["Classes"] as List<Class>;
+    var Results2 = ViewData["Schedule_Classes"] as List<Class>;
+    string color = "white";
+    string colorCheck = ViewData["Colors"] as string;
+}
+<div class="schedules-container">
+
+    @*<div class="view-tabs">
+        <h3>Create Schedule</h3>
+        <h3>View Schedules</h3>
+    </div>*@
+
+    <br />
+    <br />
+    @*<label for="colorCheck" style="float: right">Enable Colors</label>*@
+
+    <div class="schedules-wrapper">
+        <div class="schedules">
+            <h2 class="heading">Saved Schedules</h2>
+            <div class="schedule-display">
+                @*display the three schedules here*@
+                <button class="v2" onclick="HideTable(1)"><p class="v" id="hideButton1">-</p></button>
+                <div class="schedule-display-div" id="schedule1">
+                    <table>
+                        <tr>
+                            <th>Time</th>
+                            <th>M</th>
+                            <th>T</th>
+                            <th>W</th>
+                            <th>T</th>
+                            <th>F</th>
+                        </tr>
+                        <tr>
+                            <td>8:00 am</td>
+                            <td id="1">@foreach (var item in Results2){ if (item.block1 == 1 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 1 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="2">@foreach (var item in Results2){ if (item.block1 == 2 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 2 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="3">@foreach (var item in Results2){ if (item.block1 == 3 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 3 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="4">@foreach (var item in Results2){ if (item.block1 == 4 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 4 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="5">@foreach (var item in Results2){ if (item.block1 == 5 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 5 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>9:30 am</td>
+                            <td id="6">@foreach (var item in Results2){ if (item.block1 == 6 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 6 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="7">@foreach (var item in Results2){ if (item.block1 == 7 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 7 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="8">@foreach (var item in Results2){ if (item.block1 == 8 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 8 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="9">@foreach (var item in Results2){ if (item.block1 == 9 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 9 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="10">@foreach (var item in Results2){ if (item.block1 == 10 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 10 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 am</td>
+                            <td id="11">@foreach (var item in Results2){ if (item.block1 == 11 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 11 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="12">@foreach (var item in Results2){ if (item.block1 == 12 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 12 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="13">@foreach (var item in Results2){ if (item.block1 == 13 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 13 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="14">@foreach (var item in Results2){ if (item.block1 == 14 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 14 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="15">@foreach (var item in Results2){ if (item.block1 == 15 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 15 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>12:30 pm</td>
+                            <td id="16">@foreach (var item in Results2){ if (item.block1 == 16 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 16 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="17">@foreach (var item in Results2){ if (item.block1 == 17 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 17 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="18">@foreach (var item in Results2){ if (item.block1 == 18 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 18 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="19">@foreach (var item in Results2){ if (item.block1 == 19 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 19 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="20">@foreach (var item in Results2){ if (item.block1 == 20 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 20 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>2:00 pm</td>
+                            <td id="21">@foreach (var item in Results2){ if (item.block1 == 21 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 21 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="22">@foreach (var item in Results2){ if (item.block1 == 22 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 22 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="23">@foreach (var item in Results2){ if (item.block1 == 23 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 23 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="24">@foreach (var item in Results2){ if (item.block1 == 24 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 24 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="25">@foreach (var item in Results2){ if (item.block1 == 25 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 25 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>3:30 pm</td>
+                            <td id="26">@foreach (var item in Results2){ if (item.block1 == 26 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 26 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="27">@foreach (var item in Results2){ if (item.block1 == 27 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 27 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="28">@foreach (var item in Results2){ if (item.block1 == 28 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 28 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="29">@foreach (var item in Results2){ if (item.block1 == 29 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 29 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="30">@foreach (var item in Results2){ if (item.block1 == 30 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 30 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>5:00 pm</td>
+                            <td id="31">@foreach (var item in Results2){ if (item.block1 == 31 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 31 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="32">@foreach (var item in Results2){ if (item.block1 == 32 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 32 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="33">@foreach (var item in Results2){ if (item.block1 == 33 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 33 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="34">@foreach (var item in Results2){ if (item.block1 == 34 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 34 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="35">@foreach (var item in Results2){ if (item.block1 == 35 && item.schedule == 1) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 35 && item.schedule == 1){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="schedule-display">
+                @*display the three schedules here*@
+                <button class="v2" onclick="HideTable(2)"><p class="v" id="hideButton2">-</p></button>
+                <div class="schedule-display-div" id="schedule2">
+                    <table>
+                        <tr>
+                            <th>Time</th>
+                            <th>M</th>
+                            <th>T</th>
+                            <th>W</th>
+                            <th>T</th>
+                            <th>F</th>
+                        </tr>
+                        <tr>
+                            <td>8:00 am</td>
+                            <td id="1">@foreach (var item in Results2){ if (item.block1 == 1 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 1 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="2">@foreach (var item in Results2){ if (item.block1 == 2 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 2 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="3">@foreach (var item in Results2){ if (item.block1 == 3 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 3 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="4">@foreach (var item in Results2){ if (item.block1 == 4 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 4 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="5">@foreach (var item in Results2){ if (item.block1 == 5 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 5 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>9:30 am</td>
+                            <td id="6">@foreach (var item in Results2){ if (item.block1 == 6 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 6 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="7">@foreach (var item in Results2){ if (item.block1 == 7 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 7 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="8">@foreach (var item in Results2){ if (item.block1 == 8 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 8 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="9">@foreach (var item in Results2){ if (item.block1 == 9 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 9 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="10">@foreach (var item in Results2){ if (item.block1 == 10 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 10 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 am</td>
+                            <td id="11">@foreach (var item in Results2){ if (item.block1 == 11 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 11 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="12">@foreach (var item in Results2){ if (item.block1 == 12 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 12 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="13">@foreach (var item in Results2){ if (item.block1 == 13 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 13 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="14">@foreach (var item in Results2){ if (item.block1 == 14 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 14 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="15">@foreach (var item in Results2){ if (item.block1 == 15 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 15 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>12:30 pm</td>
+                            <td id="16">@foreach (var item in Results2){ if (item.block1 == 16 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 16 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="17">@foreach (var item in Results2){ if (item.block1 == 17 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 17 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="18">@foreach (var item in Results2){ if (item.block1 == 18 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 18 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="19">@foreach (var item in Results2){ if (item.block1 == 19 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 19 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="20">@foreach (var item in Results2){ if (item.block1 == 20 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 20 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>2:00 pm</td>
+                            <td id="21">@foreach (var item in Results2){ if (item.block1 == 21 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 21 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="22">@foreach (var item in Results2){ if (item.block1 == 22 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 22 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="23">@foreach (var item in Results2){ if (item.block1 == 23 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 23 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="24">@foreach (var item in Results2){ if (item.block1 == 24 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 24 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="25">@foreach (var item in Results2){ if (item.block1 == 25 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 25 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>3:30 pm</td>
+                            <td id="26">@foreach (var item in Results2){ if (item.block1 == 26 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 26 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="27">@foreach (var item in Results2){ if (item.block1 == 27 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 27 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="28">@foreach (var item in Results2){ if (item.block1 == 28 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 28 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="29">@foreach (var item in Results2){ if (item.block1 == 29 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 29 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="30">@foreach (var item in Results2){ if (item.block1 == 30 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 30 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>5:00 pm</td>
+                            <td id="31">@foreach (var item in Results2){ if (item.block1 == 31 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 31 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="32">@foreach (var item in Results2){ if (item.block1 == 32 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 32 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="33">@foreach (var item in Results2){ if (item.block1 == 33 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 33 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="34">@foreach (var item in Results2){ if (item.block1 == 34 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 34 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="35">@foreach (var item in Results2){ if (item.block1 == 35 && item.schedule == 2) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 35 && item.schedule == 2){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="schedule-display" >
+                @*display the three schedules here*@
+                <button class="v2" onclick="HideTable(3)"><p class="v" id="hideButton3">-</p></button>
+                <div class="schedule-display-div" id="schedule3">
+                    <table>
+                        <tr>
+                            <th>Time</th>
+                            <th>M</th>
+                            <th>T</th>
+                            <th>W</th>
+                            <th>T</th>
+                            <th>F</th>
+                        </tr>
+                        <tr>
+                            <td>8:00 am</td>
+                            <td id="1">@foreach (var item in Results2){ if (item.block1 == 1 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 1 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="2">@foreach (var item in Results2){ if (item.block1 == 2 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 2 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="3">@foreach (var item in Results2){ if (item.block1 == 3 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 3 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="4">@foreach (var item in Results2){ if (item.block1 == 4 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 4 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="5">@foreach (var item in Results2){ if (item.block1 == 5 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 5 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>9:30 am</td>
+                            <td id="6">@foreach (var item in Results2){ if (item.block1 == 6 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 6 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="7">@foreach (var item in Results2){ if (item.block1 == 7 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 7 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="8">@foreach (var item in Results2){ if (item.block1 == 8 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 8 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="9">@foreach (var item in Results2){ if (item.block1 == 9 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 9 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="10">@foreach (var item in Results2){ if (item.block1 == 10 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 10 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 am</td>
+                            <td id="11">@foreach (var item in Results2){ if (item.block1 == 11 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 11 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="12">@foreach (var item in Results2){ if (item.block1 == 12 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 12 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="13">@foreach (var item in Results2){ if (item.block1 == 13 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 13 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="14">@foreach (var item in Results2){ if (item.block1 == 14 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 14 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="15">@foreach (var item in Results2){ if (item.block1 == 15 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 15 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>12:30 pm</td>
+                            <td id="16">@foreach (var item in Results2){ if (item.block1 == 16 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 16 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="17">@foreach (var item in Results2){ if (item.block1 == 17 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 17 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="18">@foreach (var item in Results2){ if (item.block1 == 18 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 18 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="19">@foreach (var item in Results2){ if (item.block1 == 19 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 19 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="20">@foreach (var item in Results2){ if (item.block1 == 20 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 20 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>2:00 pm</td>
+                            <td id="21">@foreach (var item in Results2){ if (item.block1 == 21 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 21 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="22">@foreach (var item in Results2){ if (item.block1 == 22 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 22 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="23">@foreach (var item in Results2){ if (item.block1 == 23 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 23 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="24">@foreach (var item in Results2){ if (item.block1 == 24 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 24 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="25">@foreach (var item in Results2){ if (item.block1 == 25 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 25 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>3:30 pm</td>
+                            <td id="26">@foreach (var item in Results2){ if (item.block1 == 26 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 26 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="27">@foreach (var item in Results2){ if (item.block1 == 27 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 27 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="28">@foreach (var item in Results2){ if (item.block1 == 28 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 28 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="29">@foreach (var item in Results2){ if (item.block1 == 29 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 29 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="30">@foreach (var item in Results2){ if (item.block1 == 30 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 30 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                        <tr>
+                            <td>5:00 pm</td>
+                            <td id="31">@foreach (var item in Results2){ if (item.block1 == 31 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 31 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="32">@foreach (var item in Results2){ if (item.block1 == 32 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 32 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="33">@foreach (var item in Results2){ if (item.block1 == 33 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 33 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="34">@foreach (var item in Results2){ if (item.block1 == 34 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 34 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                            <td id="35">@foreach (var item in Results2){ if (item.block1 == 35 && item.schedule == 3) {<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} else if(item.block2 == 35 && item.schedule == 3){<p class="va">@item.title</p><p class="va2 underline" style="border-color: @item.color" id="un">@item.code: @item.time</p>} }</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <br />
+        </div>
+
+
+
+
+
+
+
+
+        <div class="classes">
+            @*display saved classes here*@
+            <h2 class="heading" id="wer">Saved Classes</h2>
+            @*add remove button to saved classes*@
+            @*split classes into collapseable sections based on class major (like CS or ENG)*@
+
+
+            <form action="AddClassSchedule" method="post" id="addFormSchedule" onsubmit="addClass()">
+                <input type="text" id="id" name="id" value="" style="display: none;" />
+                <input type="text" id="s_id" name="s_id" value="" style="display: none;" />
+            </form>
+
+            <form action="RemoveClassSchedule" method="post" id="removeFormSchedule" onsubmit="removeClass()">
+                <input type="text" id="idR" name="idR" value="" style="display: none;" />
+                <input type="text" id="s_idR" name="s_idR" value="" style="display: none;" />
+            </form>
+
+
+            
+            <form action="ColorChange" method="post" id="colorChangeForm">
+                <input type="text" id="idC" name="idC" value="" style="display: none;" />
+                <input type="text" id="colorC" name="colorC" value="" style="display: none;" />
+            </form>
+
+
+            @if (Results != null)
+            {
+                int i = -1; // -1 so that the fist button has id of 0
+                @foreach (var item in Results)
+                {
+                    <div class="container-block">
+                        <div class="class-block">
+                            <form>
+                                <p>@item.code - @item.title @if (Results2.Any(c => c.id == item.id)) {<input type="color" class="colorPicker" id="colorPicker" onchange="colorChange(@item.id, this.value)" value="@item.color" />}</p>
+                                <p>@item.professor -  @item.days: @item.time</p>
+                            </form>
+
+                            <div class="f-row">
+                                <p class="fp0">Add Class To Schedule:</p>
+
+                                @*add to schedule 1 button*@
+                                @if (Results2.Any(c => c.schedule == 1 && c.id == item.id))
+                                {
+                                    @if (Results2.Any(c => c.id == item.id))
+                                    {
+                                    <p class="fp"><button class="fpButton3" value="1" id="s_id1" onclick="removeClass(1, @item.id)">1</button></p>
+                                    }
+                                    else
+                                    {
+                                        <p class="fp"><button class="fpButton" value="1" id="s_id1" onclick="addClass(1, @item.id)">1</button></p>
+                                    }
+                                }
+                                else if (Results2.Any(c => c.block1 == item.block1 && c.schedule == 1) || Results2.Any(c => c.block2 == item.block2 && c.schedule == 1) || Results2.Any(c => c.code == item.code && c.schedule == 1))
+                                {
+                                    <p class="fp"><button class="fpButton2" value="1" id="s_id1" disabled>1</button></p>
+                                }
+                                else
+                                {
+                                    <p class="fp"><button class="fpButton" value="1" id="s_id1" onclick="addClass(1, @item.id)">1</button></p>
+                                }
+
+                                @*add to schedule 2 button*@
+                                @if (Results2.Any(c => c.schedule == 2 && c.id == item.id))
+                                {
+                                    @if (Results2.Any(c => c.id == item.id))
+                                    {
+                                        <p class="fp"><button class="fpButton3" value="2" id="s_id2" onclick="removeClass(2, @item.id)">2</button></p>
+                                    }
+                                    else
+                                    {
+                                        <p class="fp"><button class="fpButton" value="2" id="s_id2" onclick="addClass(2, @item.id)">2</button></p>
+                                    }
+                                }
+                                else if (Results2.Any(c => c.block1 == item.block1 && c.schedule == 2) || Results2.Any(c => c.block2 == item.block2 && c.schedule == 2) || Results2.Any(c => c.code == item.code && c.schedule == 2))
+                                {
+                                    <p class="fp"><button class="fpButton2" value="2" id="s_id2" disabled>2</button></p>
+                                }
+                                else
+                                {
+                                    <p class="fp"><button class="fpButton" value="2" id="s_id2" onclick="addClass(2, @item.id)">2</button></p>
+                                }
+
+
+                                @*add to schedule 3 button*@
+                                @if (Results2.Any(cd => cd.schedule == 3 && cd.id == item.id))
+                                {
+                                    @if (Results2.Any(cd => cd.id == item.id))
+                                    {
+                                        <p class="fp"><button class="fpButton3" value="3" id="s_id3" onclick="removeClass(3, @item.id)">3</button></p>
+                                    }
+                                    else
+                                    {
+                                        <p class="fp"><button class="fpButton" value="3" id="s_id3" onclick="addClass(3, @item.id)">3</button></p>
+                                    }
+                                }
+                                else if (Results2.Any(cd => cd.block1 == item.block1 && cd.schedule == 3) || Results2.Any(cd => cd.block2 == item.block2 && cd.schedule == 3) || Results2.Any(cd => cd.code == item.code && cd.schedule == 3))
+                                {
+                                    <p class="fp"><button class="fpButton2" value="3" id="s_id3" disabled>3</button></p>
+                                }
+                                else
+                                {
+                                    <p class="fp"><button class="fpButton" value="3" id="s_id3" onclick="addClass(3, @item.id)">3</button></p>
+                                }
+                            </div>
+
+                            @*use to remove class from list*@
+                            <div class="save-div">
+                                <form action="RemoveClass" method="post" id="removeForm">
+                                    <input type="text" id="idD" name="idD" value="" style="display: none;" />
+                                </form>
+                            </div>
+                        </div>
+                        <input type="image" src="~/css/trash.png" class="remove-button" onclick="removeSubmit(@item.id)" form="remove" />
+                    </div>
+
+                    i++;
+                }
+            }
+            else
+            {
+                <p class="center">No Results</p>
+            }
+
+            <br /><br /><br />
+
+            @*<form asp-action="RemoveClass" asp-route-id="@item.id">
+            <input type="submit" value="Remove" class="btn btn-danger" />
+            </form>
+            https://social.msdn.microsoft.com/Forums/en-US/f061102e-1982-4844-942a-eecf61b4ad1c/how-to-call-a-controller-method-without-routing-to-a-view?forum=aspdotnetcore*@
+        </div>
+    </div>
+
+</div> @*container*@
+<script type="text/javascript">
+    window.onload = function () {
+        highlight();
+        HideColors();
+    }
+
+    function highlight() {
+        document.getElementById("Schedules").style.borderBottom = '3px solid #FDB913';
+
+    }
+    function removeSubmit(idNum) {
+        document.getElementById("idD").value = idNum;
+        document.getElementById("removeForm").submit();
+    }
+    function addClass(s_idNum, id) {
+        document.getElementById("s_id").value = document.getElementById("s_id" + s_idNum).value;
+        document.getElementById("id").value = id
+        document.getElementById("addFormSchedule").submit();
+    }
+    function removeClass(s_idNum, id) {
+        document.getElementById("s_idR").value = document.getElementById("s_id" + s_idNum).value;
+        document.getElementById("idR").value = id
+        document.getElementById("removeFormSchedule").submit();
+    }
+    function HideTable(table_id) {
+        if(document.getElementById("schedule" + table_id).style.display != "none") {
+            document.getElementById("schedule" + table_id).style.display = "none";
+            document.getElementById("hideButton" + table_id).innerText = "+";
+        }else{
+            document.getElementById("schedule" + table_id).style.display = "inline-block";
+            document.getElementById("hideButton" + table_id).innerText = "-";
+        }
+    }
+    function colorChange(class_id, color) {
+        document.getElementById("colorC").value = color;
+        document.getElementById("idC").value = class_id;
+        document.getElementById("colorChangeForm").submit();
+
+    }
+    @*function ShowColors() {
+        var elements = document.getElementsByClassName('colorPicker');
+        var elements2 = document.getElementsByClassName('va2 underline');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].style.display = "inline";
+        }
+        for (let i = 0; i < elements2.length; i++) {
+            elements2[i].style.borderWidth = '4px';
+        }
+
+    }*@
+    function HideColors() {
+        if (!@colorCheck) {
+            var elements = document.getElementsByClassName('colorPicker');
+            var elements2 = document.getElementsByClassName('va2 underline');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = "none";
+            }
+            for (let i = 0; i < elements2.length; i++) {
+                elements2[i].style.borderWidth = "0px";
+            }
+        }
+    }
+</script>

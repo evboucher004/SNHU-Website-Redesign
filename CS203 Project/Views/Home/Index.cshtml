@@ -1,0 +1,58 @@
+﻿<link href="~/css/home.css" rel="stylesheet" />
+@{
+    ViewData["Title"] = "Home Page";
+
+}
+<div class="container">
+
+    <div class="text-center">
+        
+
+    </div>
+
+    <div class="important-box">
+        <p>Your registration period begins <span class="underline"> @*@regDate*@ March 27th, 7:00am</span></p>
+        <p>If you have any questions regarding classes or registration please contact your advisor @*<span class="underline">here</span>*@</p>
+    </div>
+
+    <div class="page-flex">
+
+        <div class="first-row">
+            <div class="box links">
+                @*<div class="links">*@
+                    <h3>Links</h3>
+                    @*<hr />*@
+                    <div class="link-head-format"><a class="link-head" asp-area="" asp-controller="Home" asp-action="Classes"><span class="link-head-header">Classes</span> - Search for available classes</a></div>
+                    <div class="link-head-format"><a class="link-head" asp-area="" asp-controller="Home" asp-action="Schedules"><span class="link-head-header">Schedules</span> - View saved classes and create schedules</a></div>
+                    <div class="link-head-format"><a class="link-head" asp-area="" asp-controller="Home" asp-action="Register"><span class="link-head-header">Register</span> - Register for next terms classes</a></div>
+                    <div class="link-head-format"><a class="link-head" asp-area="" asp-controller="Home" asp-action="Help"><span class="link-head-header">Help</span> - How to use this webpage and FAQ's</a></div>
+                @*</div>*@
+            </div>
+
+
+            <div class="box advisor">
+                @*<div class="advisor">*@
+                    <h3>Advisor</h3>
+                    <p>Colby Chaput</p>
+                    <img src="~/images/Colby.png" style="width:40%"/>
+                    <p><span class="underline">academicadvising@snhu.edu</span></p>
+                @*</div>*@
+            </div>
+        </div>
+
+    </div>
+
+</div> @*container*@
+
+@*This is a function made to highlight the menu box of the current page based on ID*@
+
+<script>
+    window.onload = function () {
+        highlight();
+    }
+
+    function highlight() {
+        document.getElementById("Home").style.borderBottom = '3px solid #FDB913';
+
+    }
+</script>

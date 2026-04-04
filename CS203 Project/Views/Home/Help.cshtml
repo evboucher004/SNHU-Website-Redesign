@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Help";
+}
+<div class="container">
+<h1>How to use</h1>
+
+<br />
+<br />
+
+<h3>Classes Page</h3>
+<br />
+
+<p>The classes page is where you will search for classes that you might register for</p>
+<p>When searching for classes you are able to filter running classes by: term, class code (like CS203), or class name</p>
+<p>You can fill as many or as little of the filtering options as you like</p>
+<p>The 'Advanced Search' checkbox will show more options to filter by</p>
+    <img src="~/images/Search-Bar.png" style="width: 55%"/>
+
+<br />
+<br />
+<p>After searching you will see a list of classes that fit your search</p>
+<p>Simply click on the save button to add it to your saved classes list</p>
+<p>Click on it again to remove the class from the saved class list</p>
+    <img src="~/images/saved-classes.png" style="width: 35%" />
+
+
+<br />
+<br />
+
+<h3>Schedules Page</h3>
+<p>The schedules page is split into two sections: schedules and classes</p>
+<p>The classes side of the page will show all classes that you have saved from the classes page</p>
+<p>These classes can be added to any of the three schedules shown on the left side of the page</p>
+<p>The 1 to 3 numbers under each class link to the three schedules, clicking on one of the number will add it to that schedule</p>
+<p>After adding a class the number will become underlined, meaning it is added to that schedule</p>
+<p>If a number is red it means it either has conflicting times with a class that was already added, or a class with the same code/name</p>
+<p>To remove a class simply click the number again</p>
+<p>After a class is added you will see a new box in the corner of the class</p>
+<p>This box allows you to color code the classes that are on the schedules</p>
+
+
+<br />
+<br />
+
+<h3>Register Page</h3>
+<p>The register page is where you will register for the next semesters classes</p>
+<p>On the page you will see the first schedule that you created on the schedules page</p>
+<p>At the top of the page you will see a dropdown that will let you select which schedule to view</p>
+<p>When you are ready to register for classes, simple click the register button while viewing the schedule you wish to register</p>
+
+</div> @*container*@
+
+@*This is a function made to highlight the menu box of the current page based on ID*@
+
+<script>
+    window.onload = function () {
+        highlight();
+    }
+
+    function highlight() {
+        document.getElementById("Help").style.borderBottom = '3px solid #FDB913';
+
+    }
+</script>

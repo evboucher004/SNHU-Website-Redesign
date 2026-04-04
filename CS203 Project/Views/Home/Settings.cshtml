@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Settings";
+    string color = ViewData["Colors"] as string;
+}
+<div class="container">
+<h1>@ViewData["Title"]</h1>
+
+
+<br />
+<br />
+    <form action="SettingsChange" method="post" id="settingsChangeForm">
+        <input type="text" id="colorCheck2" name="colorCheck2"  style="display: none"/>
+    </form>
+        <input type="checkbox" id="colorCheck" name="colorCheck"> Enable colors for schedules</input>
+
+    <br /> 
+    <br />
+
+    <button onclick="SettingsSave()" id="SaveButton" style="background-color: lightblue">Save Changes</button>
+
+</div> @*container*@
+
+<script>
+    window.onload = function () {
+        if(@color) {
+            document.getElementById("colorCheck").checked = true;
+        }else{
+            document.getElementById("colorCheck").checked = false;
+        }
+    }
+    function SettingsSave() {
+        document.getElementById("colorCheck2").value = document.getElementById("colorCheck").checked;
+        document.getElementById("settingsChangeForm").submit();
+        
+    }
+</script>

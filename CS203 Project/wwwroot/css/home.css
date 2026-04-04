@@ -1,0 +1,102 @@
+.pageflex {
+    display: flex;
+}
+.first-row{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+
+/*default box css*/
+.box {
+    /*box-shadow: 0 0px 10px 0 rgba(0, 0, 0, 0.2), 0 3px 10px 0 rgba(0, 0, 0, 0.19);*/
+    box-shadow: 0 0.0625rem 0.3125rem 0.0625rem #e1e1e1;
+    width: fit-content;
+    /*width: calc(25% + 100px);*/
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 20px;
+    width: 35%;
+}
+.box h3 {
+    padding-top: 7px;
+    padding-left: 7px;
+}
+
+
+/*registration date block*/
+.important-box {
+    background-color: #f7e40a;
+    box-shadow: 0 0.0625rem 0.3125rem 0.0625rem #e1e1e1;
+    border: 2px solid red;
+
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 15px;
+    margin-left: 22%;
+    margin-right: 22%;
+    font-weight: bold;
+    font-style: italic;
+}
+.important-box p {
+    margin: 0px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+
+
+/*links block*/
+.underline {
+    text-decoration: underline;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    /*margin-right: 50%;*/
+}
+.links p {
+    padding-bottom: 5px;
+}
+
+.links a {
+    color: #2574A9; /*#0066CC*/
+    /*font-size: 0.9375rem;*/
+}
+
+.links a:hover {
+    color: #2574A9;
+    background-color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.link-head {
+    text-decoration: none;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    padding-left: 7px;
+    padding-right: 7px;
+
+    /*border-top: 1px solid #e1e1e1;*/
+}
+.link-head-format {
+    margin-bottom: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e1e1e1;
+}
+.link-head-header {
+    font-weight: bold;
+}
+
+
+/*advisor block*/
+.advisor {
+    text-align: center;
+
+    
+}
+.advisor h3 {
+    text-align: left;
+}
